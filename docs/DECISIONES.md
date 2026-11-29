@@ -11,3 +11,15 @@ Desviaciones o huecos de `INSTRUCCIONES_CLAUDE_CODE.md`. Regla: la opción más 
 5. **Variables de integraciones opcionales al arrancar.** Solo Supabase es obligatorio. ElevenLabs, Twilio y Google se exigen al usarse (`requireServerEnv`) para poder desarrollar sin cuentas pagadas. En producción son obligatorios `AGENT_TOOL_SECRET`, `ELEVENLABS_WEBHOOK_SECRET` y `CRON_SECRET` (≥ 24 caracteres).
 6. **Variables extra de Twilio**: `TWILIO_SMS_FROM`, `TWILIO_MESSAGING_SERVICE_SID` y los Content SID de cada plantilla (`TWILIO_TEMPLATE_*`). La doc de Twilio exige Messaging Service y `ContentSid` para enviar plantillas de WhatsApp (https://www.twilio.com/docs/whatsapp/tutorial/send-whatsapp-notification-messages-templates).
 7. **Rosa `signal` como fondo lleva texto oscuro (`ink`).** Blanco sobre `#E5487A` no llega a AA (≈3.6:1). Para texto rosa sobre papel se usa `--signal-ink` `#B5245A`.
+
+## Fase 1
+
+8. **`blocked_until` en `appointments`** (= fin + buffer del servicio). La restricción de exclusión usa `[starts_at, blocked_until)`; así el buffer también se respeta a nivel BD. Una expresión `ends_at + interval` no se puede indexar (no es inmutable).
+9. **Varios tramos por día y horarios que cruzan medianoche** en `business_hours` (cierre <= apertura = día siguiente). Permite cerrar para comer.
+10. **Staff sin horario propio usa el del negocio.** Simplifica el onboarding; el horario del staff solo restringe.
+11. **Columnas extra en `businesses`**: `min_notice_min` (30), `booking_horizon_days` (60), `recording_notice`, `audio_retention_days` (30), `monthly_minutes_limit`, `onboarding_step`, `tone`.
+12. **Resolución difusa en TypeScript, no en pg_trgm.** Cada negocio tiene pocas decenas de servicios; hacerlo en memoria evita un viaje a la BD (latencia de voz) y se prueba sin base de datos. Se dejó el índice trigram en `services.name` por si se necesita búsqueda en SQL.
+13. **Los horarios ofrecidos se separan ≥ 30 min** y uno por hora de inicio: evita ofrecer "4:00, 4:15, 4:30".
+14. **Los endpoints sin usuario usan service role** y filtran siempre por `business_id` resuelto en el servidor (por número llamado o `agent_id`), nunca por un `business_id` enviado en el body.
+15. **Permisos de funciones revocados explícitamente a `anon`.** Supabase los concede por privilegios por defecto de otro rol; las pruebas lo detectaron.
+16. **`phone_e164`, `elevenlabs_agent_id`, `plan` y `monthly_minutes_limit` no los puede escribir el dueño**: los asigna la provisión (servidor).
