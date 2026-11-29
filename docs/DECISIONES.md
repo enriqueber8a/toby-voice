@@ -47,3 +47,11 @@ Desviaciones o huecos de `INSTRUCCIONES_CLAUDE_CODE.md`. Regla: la opción más 
 
 30. **Criterio de aceptación pendiente de cuenta real.** "Los 8 escenarios funcionan por teléfono" requiere un número de Twilio (costo) y API key de ElevenLabs. Todo el código está listo y probado con dobles; falta la prueba manual de `docs/TELEFONO.md`.
 31. **Firma de Twilio contra `APP_BASE_URL`**: detrás de Vercel o un túnel, `request.url` no es la URL que Twilio firmó.
+
+## Fase 5
+
+32. **Formularios con `useActionState` + Zod en el servidor**, sin React Hook Form: son formularios simples y así funcionan sin JavaScript; la validación real siempre es la del servidor.
+33. **Voces**: sin API key no se puede listar la Voice Library; se muestra un campo de Voice ID. Con API key se listan las voces en español de la cuenta con su muestra.
+34. **"Probar a Toby" requiere agente público** (la docs del widget dice que hoy necesita autenticación desactivada). Para un agente privado habría que generar `signed-url` en el servidor.
+35. **El staff del negocio puede ver el panel pero no editar Agente ni Negocio** (solo dueño); sí puede manejar la agenda y los recados.
+36. **`node_modules` vive en `node_modules.nosync` con un enlace simbólico** en esta máquina: la carpeta Documents se sincroniza con iCloud y sacaba archivos del disco, colgando ESLint/TypeScript. No afecta a CI ni a Vercel.

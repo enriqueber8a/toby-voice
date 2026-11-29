@@ -36,3 +36,6 @@ supabase/.temp
 
 # ElevenLabs CLI (credenciales locales)
 .elevenlabs/
+
+# node_modules real fuera de iCloud (ver docs/DECISIONES.md)
+/node_modules.nosync

@@ -146,7 +146,7 @@ from base b,
 
 -- Llamadas de ejemplo ------------------------------------------------------------------
 insert into public.calls (business_id, conversation_id, agent_id, caller_e164, called_e164, started_at, duration_s,
-                          outcome, summary, transcript, cost_usd, call_successful, appointment_id)
+                          outcome, summary, transcript, cost_usd, call_successful, appointment_id, customer_id)
 values
   ('10000000-0000-4000-a000-000000000001', 'conv_demo_001', 'agent_demo_donchuy', '+526641110001', '+526640000001',
    now() - interval '3 hours', 94, 'booked',
@@ -155,11 +155,11 @@ values
      {"role":"user","message":"Quiero un fade para mañana en la mañana.","time_in_call_secs":4},
      {"role":"agent","message":"Tengo a las once con Chuy. ¿Te queda bien?","time_in_call_secs":9},
      {"role":"user","message":"Sí, perfecto.","time_in_call_secs":13}]'::jsonb,
-   0.12, 'success', '50000000-0000-4000-a000-000000000001'),
+   0.12, 'success', '50000000-0000-4000-a000-000000000001', '40000000-0000-4000-a000-000000000001'),
   ('10000000-0000-4000-a000-000000000001', 'conv_demo_002', 'agent_demo_donchuy', '+526641119999', '+526640000001',
-   now() - interval '1 hour', 41, 'info', 'Preguntó el precio del corte infantil.', '[]'::jsonb, 0.05, 'success', null),
+   now() - interval '1 hour', 41, 'info', 'Preguntó el precio del corte infantil.', '[]'::jsonb, 0.05, 'success', null, null),
   ('10000000-0000-4000-a000-000000000001', 'conv_demo_003', 'agent_demo_donchuy', '+526641118888', '+526640000001',
-   now() - interval '30 minutes', 63, 'message', 'Dejó recado: quiere cotizar servicio a domicilio para una boda.', '[]'::jsonb, 0.07, 'success', null);
+   now() - interval '30 minutes', 63, 'message', 'Dejó recado: quiere cotizar servicio a domicilio para una boda.', '[]'::jsonb, 0.07, 'success', null, null);
 
 insert into public.messages_taken (business_id, conversation_id, caller_name, caller_e164, body)
 values ('10000000-0000-4000-a000-000000000001', 'conv_demo_003', 'Alejandro', '+526641118888',

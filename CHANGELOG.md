@@ -1,5 +1,19 @@
 # Changelog
 
+## Fase 5 — Panel y onboarding
+
+- Landing con aviso de grabación y `/privacidad` (aviso LFPDPPP, plantilla a revisar por un abogado).
+- Auth del dueño: `/login`, `/registro`, `/auth/confirm`, cerrar sesión; selector de negocio si tiene varios (la cookie solo elige entre membresías reales).
+- Panel (`app/(panel)`), móvil primero, barra lateral verde botella y navegación inferior en celular:
+  - **Inicio**: llamadas hoy, citas de Toby, ingresos estimados, minutos del mes vs. límite, últimas llamadas con chip de resultado, recados y citas de hoy.
+  - **Llamadas**: filtros por rango/resultado/búsqueda; detalle con resumen, audio (si hay), transcripción tipo chat, datos extraídos, evaluación y cita vinculada.
+  - **Agenda**: día por estilista y semana; distintivo para citas de Toby; marcar atendida/no vino/cancelar; agendar a mano con el mismo motor de disponibilidad.
+  - **Recados**: pendientes/atendidos, llamar y marcar.
+  - **Agente**: voz (lista y "escuchar" con API key), saludo, tono, dirección, políticas, transferencia, aviso de grabación, retención; FAQ; **Probar a Toby** con el widget web.
+  - **Negocio**: servicios con alias, equipo con servicios y horario propio, horario del negocio, días cerrados.
+- **Onboarding en 5 pasos** con servicios sugeridos por giro; al terminar crea el agente y asigna el número si hay credenciales.
+- E2E (Playwright, escritorio y móvil): onboarding completo, recorrido del panel, login fallido, redirección sin sesión.
+
 ## Fase 4 — Teléfono (preparado; falta la prueba con número real)
 
 - `lib/twilio.ts`: validación de `X-Twilio-Signature` con el helper oficial y URL pública detrás de proxy.
