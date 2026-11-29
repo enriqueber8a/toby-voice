@@ -131,8 +131,8 @@ describe("createBooking / reprogramar / cancelar", () => {
         }),
       ),
     );
-    expect(results.filter((r) => r.ok)).toHaveLength(1);
-    expect(results.filter((r) => !r.ok && r.reason === "slot_taken")).toHaveLength(4);
+    // Muestra el motivo de cada intento si llega a fallar (diagnóstico de intermitencias).
+    expect(results.map((r) => (r.ok ? "ok" : r.reason)).sort()).toEqual(["ok", "slot_taken", "slot_taken", "slot_taken", "slot_taken"]);
   });
 
   it("fuera de horario → outside_hours", async () => {

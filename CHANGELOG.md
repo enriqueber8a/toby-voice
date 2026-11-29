@@ -1,5 +1,13 @@
 # Changelog
 
+## Fase 7 — Producción (lo que no requiere cuentas)
+
+- Límites de minutos por plan (`lib/usage.ts`): al llegar al 100 % del mes, el webhook de inicio pone `service_mode = solo_recados`, el prompt lo respeta y el servidor rechaza las tools de agenda con un `say` amable (recados y dudas siguen). Aviso en el inicio del panel.
+- Página **Uso**: minutos, llamadas, citas y créditos de ElevenLabs por mes (últimos 6).
+- `GET /api/health` para monitoreo y errores de servidor en JSON (`onRequestError`), listo para conectar Sentry.
+- `docs/PRODUCCION.md` (staging/prod, Vercel, Supabase, ElevenLabs, Twilio, cron, Google; pendientes Sentry y Stripe) y `docs/SEGURIDAD.md` (checklist de la sección 9 con evidencia).
+- README reescrito.
+
 ## Fase 6 — Mensajería y calendario
 
 - `lib/messaging.ts`: WhatsApp con plantillas aprobadas (ContentSid + ContentVariables) y respaldo por SMS; cada envío queda en `notifications` (idempotente por cita y tipo).

@@ -54,13 +54,14 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
         <Stat label="Llamadas hoy" value={callsToday.count ?? 0} accent hint="Toby contestó todas" />
         <Stat label="Citas agendadas por Toby" value={aiBookings.data?.length ?? 0} />
         <Stat label="Ingresos estimados" value={fmtMoney(revenue)} hint="de citas de hoy por Toby" />
-        <div className="rounded-[20px] border border-line bg-surface p-5">
+        <Link href="/uso" className="rounded-[20px] border border-line bg-surface p-5 hover:border-aqua-ink">
           <p className="text-sm font-semibold text-ink-3">Minutos este mes</p>
           <p className="sign mt-2 text-4xl tabular-nums">{minutes}<span className="text-lg text-ink-3"> / {limit}</span></p>
           <div className="mt-3 h-2 rounded-full bg-muted" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Minutos usados">
             <div className="h-2 rounded-full" style={{ width: `${pct}%`, background: pct > 85 ? "var(--signal)" : "var(--aqua-ink)" }} />
           </div>
-        </div>
+          {pct >= 100 && <p className="mt-2 text-xs font-bold" style={{ color: "var(--chip-transfer-fg)" }}>Límite alcanzado: Toby solo toma recados.</p>}
+        </Link>
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr]">

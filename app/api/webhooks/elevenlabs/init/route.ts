@@ -5,6 +5,7 @@ import { buildDynamicVariables, DYNAMIC_VARIABLE_NAMES } from "@/lib/elevenlabs/
 import { getServerEnv } from "@/lib/env.server";
 import { normalizePhone } from "@/lib/phone";
 import { verifyBearer } from "@/lib/security";
+import { cachedMonthUsage, serviceMode } from "@/lib/usage";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 /**
@@ -72,10 +73,12 @@ export async function POST(request: NextRequest) {
     lastService = data?.services?.name ?? null;
   }
 
+  const usage = await cachedMonthUsage(db, ctx.business).catch(() => null);
   const dynamic_variables = buildDynamicVariables(ctx, {
     now,
     callerPhone: caller,
     customer: customer ? { name: customer.name, lastService } : null,
+    serviceMode: usage ? serviceMode(usage) : "normal",
   });
 
   // Registrar el inicio de la llamada sin retrasar la respuesta.

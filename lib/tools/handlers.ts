@@ -6,6 +6,7 @@ import { joinOptions, spokenDateTime, spokenPrice } from "@/lib/speech";
 import { formatIsoWithOffset, parseFlexibleDate, parseFlexibleDateTime, toLocalDate } from "@/lib/time";
 import type { Slot } from "@/lib/availability";
 import type { ToolInput, ToolName } from "./schemas";
+import { cachedMonthUsage, serviceMode } from "@/lib/usage";
 import { hoursSummary, hoursToday, servicesList } from "./handlers-shared";
 
 export { hoursSummary, hoursToday, servicesList };
@@ -280,6 +281,8 @@ const handlers: { [K in ToolName]: (env: Env, input: ToolInput<K>) => Promise<To
   take_message: takeMessageTool,
 };
 
+const BOOKING_TOOLS = new Set<ToolName>(["check_availability", "create_booking", "reschedule_booking"]);
+
 export async function runTool<K extends ToolName>(
   name: K,
   input: ToolInput<K>,
@@ -293,6 +296,17 @@ export async function runTool<K extends ToolName>(
   }
   if (input.agent_id && ctx.business.elevenlabs_agent_id && input.agent_id !== ctx.business.elevenlabs_agent_id) {
     return { notFound: true };
+  }
+  if (BOOKING_TOOLS.has(name)) {
+    const usage = await cachedMonthUsage(deps.db, ctx.business).catch(() => null);
+    if (usage && serviceMode(usage) === "solo_recados") {
+      return {
+        result: {
+          error: "limite_de_minutos",
+          say: "En este momento no puedo agendar por teléfono. ¿Te tomo un recado para que te contacten, o te comunico con alguien del equipo?",
+        },
+      };
+    }
   }
   return handlers[name]({ db: deps.db, now: deps.now ?? new Date(), ctx }, input);
 }

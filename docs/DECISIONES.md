@@ -65,3 +65,9 @@ Desviaciones o huecos de `INSTRUCCIONES_CLAUDE_CODE.md`. Regla: la opción más 
 41. **CONFIRMAR/CANCELAR actúan sobre la cita más próxima a la que se le mandó mensaje a ese número**, porque el remitente de WhatsApp es compartido entre negocios.
 42. **Cron cada 15 min** requiere plan Pro de Vercel (Hobby solo permite uno diario). Alternativa: `pg_cron` de Supabase llamando a la ruta.
 43. **Criterio "confirmación < 30 s tras colgar"**: la confirmación sale al crear la cita (durante la llamada), no al colgar. Falta medirlo con Twilio real.
+
+## Fase 7
+
+44. **Al pasar el límite, Toby no cuelga**: sigue contestando, responde dudas, toma recados y transfiere; solo deja de agendar. Perder llamadas sería peor para el negocio que un excedente de minutos.
+45. **Sentry y Stripe no se instalaron**: requieren cuentas (y Stripe implica costos/decisiones de precio). Quedó el punto de integración (`onRequestError`) y el modelo de planes; ver `docs/PRODUCCION.md`.
+46. **Uso en créditos de ElevenLabs**, no en pesos: el precio por crédito depende del plan contratado.

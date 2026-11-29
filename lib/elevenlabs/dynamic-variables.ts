@@ -25,12 +25,13 @@ export type DynamicVariables = {
   policies: string;
   tone: string;
   recording_notice: string;
+  service_mode: "normal" | "solo_recados";
 };
 
 export const DYNAMIC_VARIABLE_NAMES: (keyof DynamicVariables)[] = [
   "business_name", "business_id", "greeting", "today_date", "now_time", "timezone", "hours_today", "address",
   "transfer_phone", "caller_phone", "customer_name", "customer_last_service", "services_list", "staff_list",
-  "policies", "tone", "recording_notice",
+  "policies", "tone", "recording_notice", "service_mode",
 ];
 
 const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
@@ -43,7 +44,12 @@ export function defaultGreeting(businessName: string): string {
 
 export function buildDynamicVariables(
   ctx: BusinessContext,
-  opts: { now: Date; callerPhone?: string | null; customer?: { name: string | null; lastService?: string | null } | null },
+  opts: {
+    now: Date;
+    callerPhone?: string | null;
+    customer?: { name: string | null; lastService?: string | null } | null;
+    serviceMode?: "normal" | "solo_recados";
+  },
 ): DynamicVariables {
   const b = ctx.business;
   const tz = b.timezone;
@@ -73,5 +79,6 @@ export function buildDynamicVariables(
     policies: b.policies ?? "sin políticas especiales",
     tone: b.tone,
     recording_notice: b.recording_notice ? RECORDING_NOTICE : "No es necesario avisar de grabación.",
+    service_mode: opts.serviceMode ?? "normal",
   };
 }
