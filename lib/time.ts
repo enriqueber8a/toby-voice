@@ -167,3 +167,15 @@ export function parseFlexibleDate(value: string, timeZone: string): string | nul
   const d = parseFlexibleDateTime(v, timeZone);
   return d ? toLocalDate(d, timeZone) : null;
 }
+
+/** ISO con desfase local, p. ej. "2026-12-01T16:30:00-08:00" (lo que el LLM devuelve a create_booking). */
+export function formatIsoWithOffset(date: Date, timeZone: string): string {
+  const p = localParts(date, timeZone);
+  const asUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+  const offsetMin = Math.round((asUtc - Math.floor(date.getTime() / 1000) * 1000) / 60_000);
+  const sign = offsetMin >= 0 ? "+" : "-";
+  const abs = Math.abs(offsetMin);
+  const off = `${sign}${String(Math.floor(abs / 60)).padStart(2, "0")}:${String(abs % 60).padStart(2, "0")}`;
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${p.year}-${pad(p.month)}-${pad(p.day)}T${pad(p.hour)}:${pad(p.minute)}:${pad(p.second)}${off}`;
+}

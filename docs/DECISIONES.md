@@ -23,3 +23,11 @@ Desviaciones o huecos de `INSTRUCCIONES_CLAUDE_CODE.md`. Regla: la opción más 
 14. **Los endpoints sin usuario usan service role** y filtran siempre por `business_id` resuelto en el servidor (por número llamado o `agent_id`), nunca por un `business_id` enviado en el body.
 15. **Permisos de funciones revocados explícitamente a `anon`.** Supabase los concede por privilegios por defecto de otro rol; las pruebas lo detectaron.
 16. **`phone_e164`, `elevenlabs_agent_id`, `plan` y `monthly_minutes_limit` no los puede escribir el dueño**: los asigna la provisión (servidor).
+
+## Fase 2
+
+17. **`business_id` llega en el body como variable dinámica** (`{{business_id}}`, la pone nuestro webhook de inicio, no el LLM). Se valida que exista y, si llega `agent_id` (`{{system__agent_id}}`), que coincida con el agente del negocio. Junto con el Bearer secreto, un tercero no puede consultar otro negocio.
+18. **El teléfono de quien llama manda.** `find_booking`, `reschedule_booking` y `cancel_booking` usan `caller_phone` (`{{system__caller_id}}`); el `customer_phone` del LLM solo se usa si no hay número de origen (pruebas desde el widget web). Evita que alguien consulte o cancele citas ajenas diciendo otro número.
+19. **`get_business_info` acepta `topic` con o sin acento** y cualquier valor desconocido cae en `otro` (FAQ). Agrega `question` opcional.
+20. **Horarios devueltos en ISO con desfase local** (`2026-12-01T16:30:00-08:00`): el LLM los devuelve tal cual a `create_booking`, sin ambigüedad de zona.
+21. **Rate limit en memoria por instancia.** Suficiente para frenar abuso; si se necesita global, mover a Upstash/Postgres.
