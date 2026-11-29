@@ -69,7 +69,7 @@ export default async function AgendaPage({ searchParams }: PageProps<"/agenda">)
 
       {view === "dia" ? (
         staff?.length ? (
-          <div className="overflow-x-auto rounded-[20px] border border-line bg-surface">
+          <div className="overflow-x-auto rounded-[20px] border border-line bg-surface" tabIndex={0} role="region" aria-label="Agenda del día por persona">
             <div className="grid min-w-[640px]" style={{ gridTemplateColumns: `56px repeat(${staff.length}, minmax(160px, 1fr))` }}>
               <div className="border-b border-line" />
               {staff.map((s) => <div key={s.id} className="border-b border-l border-line px-3 py-3 text-sm font-extrabold">{s.name}</div>)}

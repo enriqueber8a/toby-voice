@@ -10,7 +10,7 @@ Desviaciones o huecos de `INSTRUCCIONES_CLAUDE_CODE.md`. Regla: la opción más 
 4. **Cache Components desactivado.** Casi todo el panel depende de la sesión; activarlo obliga a envolver cada lectura de cookies en `<Suspense>` sin beneficio claro.
 5. **Variables de integraciones opcionales al arrancar.** Solo Supabase es obligatorio. ElevenLabs, Twilio y Google se exigen al usarse (`requireServerEnv`) para poder desarrollar sin cuentas pagadas. En producción son obligatorios `AGENT_TOOL_SECRET`, `ELEVENLABS_WEBHOOK_SECRET` y `CRON_SECRET` (≥ 24 caracteres).
 6. **Variables extra de Twilio**: `TWILIO_SMS_FROM`, `TWILIO_MESSAGING_SERVICE_SID` y los Content SID de cada plantilla (`TWILIO_TEMPLATE_*`). La doc de Twilio exige Messaging Service y `ContentSid` para enviar plantillas de WhatsApp (https://www.twilio.com/docs/whatsapp/tutorial/send-whatsapp-notification-messages-templates).
-7. **Rosa `signal` como fondo lleva texto oscuro (`ink`).** Blanco sobre `#E5487A` no llega a AA (≈3.6:1). Para texto rosa sobre papel se usa `--signal-ink` `#B5245A`.
+7. **Contraste AA (verificado con axe en todas las pantallas).** Ni blanco ni `ink` sobre `#E5487A` llegan a 4.5:1: los botones con texto usan el rosa profundo `--signal-ink` `#B5245A` con texto blanco (≈6.5:1); el rosa `#E5487A` queda para la onda de voz y acentos. El aqua de texto `#1A7F84` da 4.3:1 sobre papel: se oscureció a `#177379` (≈5:1).
 
 ## Fase 1
 

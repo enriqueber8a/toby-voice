@@ -64,7 +64,7 @@ export function FinishForm({ hasPhone, canProvision }: { hasPhone: boolean; canP
         </label>
       )}
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="submit" disabled={pending} className="h-12 rounded-full bg-signal px-8 text-base font-bold text-ink hover:bg-signal/90">
+        <Button type="submit" disabled={pending} className="h-12 rounded-full bg-signal-ink px-8 text-base font-bold text-white hover:bg-signal/90">
           {pending ? "Preparando a Toby…" : "Terminar y ver mi panel"}
         </Button>
         <Err state={state} />

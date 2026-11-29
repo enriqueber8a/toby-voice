@@ -20,7 +20,7 @@ export default async function PanelLayout({ children }: LayoutProps<"/">) {
 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[260px_1fr]">
-      <a href="#contenido" className="sr-only z-50 rounded-full bg-signal px-4 py-2 font-bold text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+      <a href="#contenido" className="sr-only z-50 rounded-full bg-signal-ink px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
         Saltar al contenido
       </a>
       <aside className="sticky top-0 hidden h-dvh flex-col gap-8 bg-bottle p-5 lg:flex">
@@ -31,7 +31,7 @@ export default async function PanelLayout({ children }: LayoutProps<"/">) {
         <div className="mt-auto space-y-3 rounded-[20px] bg-white/5 p-4 text-white">
           {memberships.length > 1 ? (
             <form action={switchBusiness} className="space-y-2">
-              <label htmlFor="biz" className="text-xs font-semibold text-white/60">Negocio</label>
+              <label htmlFor="biz" className="text-xs font-semibold text-white/70">Negocio</label>
               <select id="biz" name="business_id" defaultValue={business.id} className="w-full rounded-full bg-white/10 px-3 py-2 text-sm">
                 {memberships.map((m) => (
                   <option key={m.business.id} value={m.business.id} className="text-ink">{m.business.name}</option>
@@ -41,7 +41,7 @@ export default async function PanelLayout({ children }: LayoutProps<"/">) {
             </form>
           ) : (
             <div>
-              <p className="text-xs font-semibold text-white/60">{role === "owner" ? "Dueño" : "Equipo"}</p>
+              <p className="text-xs font-semibold text-white/70">{role === "owner" ? "Dueño" : "Equipo"}</p>
               <p className="font-bold">{business.name}</p>
             </div>
           )}

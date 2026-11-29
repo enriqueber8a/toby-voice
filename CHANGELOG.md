@@ -7,6 +7,7 @@
 - `GET /api/health` para monitoreo y errores de servidor en JSON (`onRequestError`), listo para conectar Sentry.
 - `docs/PRODUCCION.md` (staging/prod, Vercel, Supabase, ElevenLabs, Twilio, cron, Google; pendientes Sentry y Stripe) y `docs/SEGURIDAD.md` (checklist de la sección 9 con evidencia).
 - README reescrito.
+- Accesibilidad: pruebas axe (WCAG 2 AA) en landing, auth y las 7 pantallas del panel, escritorio y móvil; se corrigieron contrastes (rosa y aqua de texto, blancos tenues) y la región desplazable de la agenda.
 
 ## Fase 6 — Mensajería y calendario
 

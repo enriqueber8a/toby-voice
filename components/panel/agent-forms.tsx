@@ -56,7 +56,7 @@ function VoicePicker({ voices, value }: { voices: VoiceOption[]; value: string }
       <div className="grid gap-2 sm:grid-cols-2">
         {voices.map((v) => (
           <div key={v.id} className={cn("flex items-center gap-3 rounded-2xl border p-3", selected === v.id ? "border-aqua-ink bg-aqua/15" : "border-line")}>
-            <button type="button" onClick={() => toggle(v)} disabled={!v.previewUrl} aria-label={`Escuchar ${v.name}`} className="grid size-10 shrink-0 place-items-center rounded-full bg-signal text-ink disabled:opacity-40">
+            <button type="button" onClick={() => toggle(v)} disabled={!v.previewUrl} aria-label={`Escuchar ${v.name}`} className="grid size-10 shrink-0 place-items-center rounded-full bg-signal-ink text-white disabled:opacity-40">
               {playing === v.id ? <Square className="size-4" /> : <Play className="size-4" />}
             </button>
             <label className="flex flex-1 cursor-pointer items-center justify-between gap-2">

@@ -65,7 +65,7 @@ export default async function OnboardingPage({ searchParams }: PageProps<"/onboa
             const reachable = m && n <= reached;
             const inner = (
               <>
-                <span className={cn("grid size-8 place-items-center rounded-full text-sm font-bold", active ? "bg-signal text-ink" : done ? "bg-bottle text-white" : "bg-muted text-ink-3")}>
+                <span className={cn("grid size-8 place-items-center rounded-full text-sm font-bold", active ? "bg-signal-ink text-white" : done ? "bg-bottle text-white" : "bg-muted text-ink-3")}>
                   {done && !active ? <Check className="size-4" /> : n}
                 </span>
                 <span className={cn("hidden text-xs font-semibold sm:block", active ? "text-ink" : "text-ink-3")}>{label}</span>

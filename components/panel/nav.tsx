@@ -37,7 +37,7 @@ export function SideNav({ pendingMessages }: { pendingMessages: number }) {
             <Icon className="size-[18px]" aria-hidden />
             <span className="flex-1">{label}</span>
             {href === "/recados" && pendingMessages > 0 && (
-              <span className="grid min-w-6 place-items-center rounded-full bg-signal px-1.5 text-xs font-bold text-ink">
+              <span className="grid min-w-6 place-items-center rounded-full bg-signal-ink px-1.5 text-xs font-bold text-white">
                 {pendingMessages}
               </span>
             )}

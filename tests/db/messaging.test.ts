@@ -16,8 +16,9 @@ const sent: SendInput[] = [];
 const fake: MessageSender = { send: async (i) => (sent.push(i), { ok: true, sid: `SMtest${Date.now()}${sent.length}`, channel: "whatsapp" }) };
 const phone = () => `+52664${Math.floor(1_000_000 + Math.random() * 8_999_999)}`;
 
+const day = testWednesday(); // un solo día por archivo; horas separadas para no chocar con el margen
+
 async function book(time: string, p = phone()) {
-  const day = testWednesday();
   const [h, m] = time.split(":").map(Number);
   const { zonedToUtc } = await import("@/lib/time");
   const r = await createBooking(db, ids.chuy, {
@@ -52,7 +53,7 @@ describe("confirmación por WhatsApp", () => {
   });
 
   it("si Twilio falla queda registrado como fallido", async () => {
-    const a = await book("11:30");
+    const a = await book("10:00");
     const failing: MessageSender = { send: async () => ({ ok: false, error: "63016 fuera de ventana" }) };
     expect(await sendAppointmentMessage(db, failing, ids.chuy, a.id, "confirmation")).toBe("failed");
     const { data } = await db.from("notifications").select("status, error").eq("appointment_id", a.id).single();
@@ -60,7 +61,7 @@ describe("confirmación por WhatsApp", () => {
   });
 
   it("reprogramar reenvía la confirmación", async () => {
-    const a = await book("12:00");
+    const a = await book("14:00");
     await notify.bookingCreated({ businessId: ids.chuy, appointmentId: a.id });
     sent.length = 0;
     await notify.bookingRescheduled({ businessId: ids.chuy, appointmentId: a.id });

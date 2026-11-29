@@ -16,7 +16,7 @@
   --ink-2: #33453f;
   --ink-3: #4e5e59;
   --aqua: #5fd3d0;
-  --aqua-ink: #1a7f84;
+  --aqua-ink: #177379; /* #1A7F84 del diseño oscurecido para AA sobre papel (ver DECISIONES) */
   --signal: #e5487a;
   --signal-ink: #b5245a; /* texto/borde rosa con contraste AA sobre papel */
   --line: #dde2db;

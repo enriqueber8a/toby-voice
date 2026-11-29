@@ -16,7 +16,7 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
             Toby atiende tus llamadas, agenda con tu disponibilidad real y te deja todo anotado.
           </p>
         </div>
-        <p className="text-sm text-white/50">Hecho para barberías, peluquerías y negocios con recepción.</p>
+        <p className="text-sm text-white/70">Hecho para barberías, peluquerías y negocios con recepción.</p>
       </aside>
       <main className="flex items-center justify-center px-6 py-12">
         <div className="w-full max-w-sm">

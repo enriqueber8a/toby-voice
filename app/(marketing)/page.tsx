@@ -33,7 +33,7 @@ export default function Inicio() {
               todo anotado en tu panel.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/registro" className="inline-flex h-13 items-center rounded-full bg-signal px-7 text-base font-bold text-ink">Configúralo en 10 minutos</Link>
+              <Link href="/registro" className="inline-flex h-13 items-center rounded-full bg-signal-ink px-7 text-base font-bold text-white">Configúralo en 10 minutos</Link>
               <Link href="#como" className="inline-flex h-13 items-center rounded-full border border-line bg-surface px-7 text-base font-bold">Cómo funciona</Link>
             </div>
           </div>
@@ -73,7 +73,7 @@ export default function Inicio() {
           <div className="rounded-[28px] bg-bottle px-6 py-12 text-center text-white sm:px-12">
             <p className="sign-wide text-4xl sm:text-5xl">Deja de perder clientes por no contestar.</p>
             <p className="mx-auto mt-4 max-w-xl text-white/75">Desvía tu número a Toby solo cuando no contestas, o déjale todas las llamadas.</p>
-            <Link href="/registro" className="mt-8 inline-flex h-13 items-center rounded-full bg-signal px-8 text-base font-bold text-ink">Empezar gratis</Link>
+            <Link href="/registro" className="mt-8 inline-flex h-13 items-center rounded-full bg-signal-ink px-8 text-base font-bold text-white">Empezar gratis</Link>
           </div>
         </section>
       </main>

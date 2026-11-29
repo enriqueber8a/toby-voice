@@ -44,7 +44,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
         title="Hoy"
         description={<span className="first-letter:uppercase inline-block">{hello}</span>}
         actions={
-          <Link href="/agente#probar" className="inline-flex h-11 items-center gap-2 rounded-full bg-signal px-5 font-bold text-ink">
+          <Link href="/agente#probar" className="inline-flex h-11 items-center gap-2 rounded-full bg-signal-ink px-5 font-bold text-white">
             <VoiceWave bars={4} className="h-4" /> Probar a Toby
           </Link>
         }
