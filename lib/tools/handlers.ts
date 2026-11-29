@@ -2,7 +2,7 @@ import "server-only";
 import { checkAvailability, cancelBooking, createBooking, findUpcoming, rescheduleBooking } from "@/lib/booking";
 import { loadBusinessContext, type BusinessContext, type Db } from "@/lib/business-data";
 import { lastFour, normalizePhone } from "@/lib/phone";
-import { joinOptions, spokenDateTime, spokenPrice, spokenTime, weekdayName } from "@/lib/speech";
+import { joinOptions, spokenDateTime, spokenPrice } from "@/lib/speech";
 import { formatIsoWithOffset, parseFlexibleDate, parseFlexibleDateTime, toLocalDate } from "@/lib/time";
 import type { Slot } from "@/lib/availability";
 import type { ToolInput, ToolName } from "./schemas";
