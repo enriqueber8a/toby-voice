@@ -1,0 +1,48 @@
+{
+  "type": "webhook",
+  "name": "cancel_booking",
+  "description": "Cancela una cita del cliente que llama. Confirma antes con el cliente. Informa la política de cancelación que devuelve.",
+  "response_timeout_secs": 5,
+  "api_schema": {
+    "url": "https://TU-DOMINIO/api/agent/tools/cancel_booking",
+    "method": "POST",
+    "request_headers": {
+      "Authorization": {
+        "secret_id": "<ELEVENLABS_TOOL_SECRET_ID>"
+      }
+    },
+    "request_body_schema": {
+      "type": "object",
+      "required": [
+        "business_id",
+        "appointment_id"
+      ],
+      "properties": {
+        "business_id": {
+          "type": "string",
+          "dynamic_variable": "business_id"
+        },
+        "caller_phone": {
+          "type": "string",
+          "dynamic_variable": "system__caller_id"
+        },
+        "conversation_id": {
+          "type": "string",
+          "dynamic_variable": "system__conversation_id"
+        },
+        "agent_id": {
+          "type": "string",
+          "dynamic_variable": "system__agent_id"
+        },
+        "appointment_id": {
+          "type": "string",
+          "description": "id de la cita (de find_booking)."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Motivo, si lo dijo."
+        }
+      }
+    }
+  }
+}

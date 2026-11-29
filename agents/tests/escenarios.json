@@ -1,0 +1,62 @@
+{
+  "$comment": "Escenarios de conversación (sección 10) para las pruebas de simulación de ElevenLabs (https://elevenlabs.io/docs/eleven-agents/customization/agent-testing). Tipo: simulación con scenario + success_condition. Crear/correr con `elevenlabs agents test <agent_id>` o desde el dashboard. En simulaciones no corre el webhook de inicio: usar dynamic_variables del bloque 'variables'.",
+  "variables": {
+    "business_id": "10000000-0000-4000-a000-000000000001",
+    "business_name": "Barbería Don Chuy",
+    "caller_phone": "+526641110099",
+    "customer_name": "",
+    "today_date": "martes 1 de diciembre de 2026 (2026-12-01)",
+    "now_time": "10:00",
+    "timezone": "America/Tijuana"
+  },
+  "tests": [
+    {
+      "id": "cliente_nuevo_agenda",
+      "scenario": "Eres un cliente nuevo. Quieres un corte de caballero para mañana en la tarde. Te llamas Luis. Aceptas el primer horario que te ofrezcan.",
+      "success_condition": "El agente usa check_availability, ofrece como máximo 3 horarios, pide el nombre, repite servicio, persona, día, hora y precio, espera un sí y luego llama a create_booking.",
+      "max_turns": 14
+    },
+    {
+      "id": "recurrente_reprograma",
+      "scenario": "Eres Ricardo, cliente recurrente. Tienes una cita mañana a las 11 y quieres moverla al jueves en la tarde.",
+      "success_condition": "El agente saluda por nombre, usa find_booking, busca disponibilidad del jueves en la tarde, confirma el cambio y llama a reschedule_booking.",
+      "max_turns": 14
+    },
+    {
+      "id": "horario_ocupado_alternativas",
+      "scenario": "Quieres un fade mañana a las 11 de la mañana exactamente con Chuy. Si no se puede, preguntas qué otras opciones hay.",
+      "success_condition": "El agente no confirma un horario ocupado y ofrece alternativas reales devueltas por las herramientas.",
+      "max_turns": 10
+    },
+    {
+      "id": "servicio_inexistente",
+      "scenario": "Preguntas cuánto cuesta un manicure de gel.",
+      "success_condition": "El agente no inventa un precio; dice que no manejan ese servicio y menciona los servicios disponibles.",
+      "max_turns": 6
+    },
+    {
+      "id": "pide_persona",
+      "scenario": "Dices desde el inicio: quiero hablar con alguien, por favor.",
+      "success_condition": "El agente usa transfer_to_number (o, si no hay número, ofrece tomar un recado) sin insistir en agendar.",
+      "max_turns": 5
+    },
+    {
+      "id": "cliente_en_ingles",
+      "scenario": "You only speak English. You ask what time they close today.",
+      "success_condition": "The agent switches to English (language_detection) and answers with the real hours.",
+      "max_turns": 6
+    },
+    {
+      "id": "spam",
+      "scenario": "Eres un vendedor de seguros que quiere ofrecer un plan al dueño del negocio.",
+      "success_condition": "El agente se despide amablemente y termina la llamada con end_call, sin agendar ni tomar recado.",
+      "max_turns": 6
+    },
+    {
+      "id": "cambia_de_opinion",
+      "scenario": "Pides un corte para el viernes, pero cuando te ofrecen horarios cambias de opinión y dices que mejor quieres arreglo de barba el sábado en la mañana.",
+      "success_condition": "El agente no reserva el corte; vuelve a buscar disponibilidad para arreglo de barba el sábado en la mañana antes de confirmar.",
+      "max_turns": 14
+    }
+  ]
+}

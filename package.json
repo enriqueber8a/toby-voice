@@ -16,7 +16,10 @@
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
     "db:types": "supabase gen types typescript --local > types/database.ts",
-    "tools:try": "tsx scripts/try-tools.mts"
+    "tools:try": "tsx scripts/try-tools.mts",
+    "elevenlabs:setup": "tsx --conditions=react-server scripts/elevenlabs-setup.mts",
+    "elevenlabs:build": "tsx --conditions=react-server scripts/build-agent.mts",
+    "elevenlabs:provision": "tsx --conditions=react-server scripts/provision-agent.mts"
   },
   "dependencies": {
     "@elevenlabs/elevenlabs-js": "^2.80.0",

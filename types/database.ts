@@ -117,14 +117,14 @@ isOneToOne: false
                   ]
                 },"calls": {
                   Row: {
-                    "agent_id": string | null,"appointment_id": string | null,"audio_url": string | null,"business_id": string,"call_successful": string | null,"called_e164": string | null,"caller_e164": string | null,"complaint": boolean | null,"conversation_id": string,"cost_usd": number | null,"created_at": string,"data_collection": Json | null,"duration_s": number | null,"evaluation": Json | null,"id": string,"outcome": string | null,"sentiment": string | null,"started_at": string | null,"summary": string | null,"transcript": Json | null,"wants_human": boolean | null
+                    "agent_id": string | null,"appointment_id": string | null,"audio_url": string | null,"business_id": string,"call_successful": string | null,"called_e164": string | null,"caller_e164": string | null,"complaint": boolean | null,"conversation_id": string,"cost_credits": number | null,"cost_usd": number | null,"created_at": string,"customer_id": string | null,"data_collection": Json | null,"duration_s": number | null,"evaluation": Json | null,"event_timestamp": number | null,"id": string,"language": string | null,"outcome": string | null,"sentiment": string | null,"started_at": string | null,"summary": string | null,"termination_reason": string | null,"transcript": Json | null,"wants_human": boolean | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "agent_id"?: string | null,"appointment_id"?: string | null,"audio_url"?: string | null,"business_id": string,"call_successful"?: string | null,"called_e164"?: string | null,"caller_e164"?: string | null,"complaint"?: boolean | null,"conversation_id": string,"cost_usd"?: number | null,"created_at"?: string,"data_collection"?: Json | null,"duration_s"?: number | null,"evaluation"?: Json | null,"id"?: string,"outcome"?: string | null,"sentiment"?: string | null,"started_at"?: string | null,"summary"?: string | null,"transcript"?: Json | null,"wants_human"?: boolean | null
+                    "agent_id"?: string | null,"appointment_id"?: string | null,"audio_url"?: string | null,"business_id": string,"call_successful"?: string | null,"called_e164"?: string | null,"caller_e164"?: string | null,"complaint"?: boolean | null,"conversation_id": string,"cost_credits"?: number | null,"cost_usd"?: number | null,"created_at"?: string,"customer_id"?: string | null,"data_collection"?: Json | null,"duration_s"?: number | null,"evaluation"?: Json | null,"event_timestamp"?: number | null,"id"?: string,"language"?: string | null,"outcome"?: string | null,"sentiment"?: string | null,"started_at"?: string | null,"summary"?: string | null,"termination_reason"?: string | null,"transcript"?: Json | null,"wants_human"?: boolean | null
                   }
                   Update: {
-                    "agent_id"?: string | null,"appointment_id"?: string | null,"audio_url"?: string | null,"business_id"?: string,"call_successful"?: string | null,"called_e164"?: string | null,"caller_e164"?: string | null,"complaint"?: boolean | null,"conversation_id"?: string,"cost_usd"?: number | null,"created_at"?: string,"data_collection"?: Json | null,"duration_s"?: number | null,"evaluation"?: Json | null,"id"?: string,"outcome"?: string | null,"sentiment"?: string | null,"started_at"?: string | null,"summary"?: string | null,"transcript"?: Json | null,"wants_human"?: boolean | null
+                    "agent_id"?: string | null,"appointment_id"?: string | null,"audio_url"?: string | null,"business_id"?: string,"call_successful"?: string | null,"called_e164"?: string | null,"caller_e164"?: string | null,"complaint"?: boolean | null,"conversation_id"?: string,"cost_credits"?: number | null,"cost_usd"?: number | null,"created_at"?: string,"customer_id"?: string | null,"data_collection"?: Json | null,"duration_s"?: number | null,"evaluation"?: Json | null,"event_timestamp"?: number | null,"id"?: string,"language"?: string | null,"outcome"?: string | null,"sentiment"?: string | null,"started_at"?: string | null,"summary"?: string | null,"termination_reason"?: string | null,"transcript"?: Json | null,"wants_human"?: boolean | null
                   }
                   Relationships: [
                     {
@@ -139,6 +139,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "businesses"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "calls_customer_fk"
+      columns: ["customer_id","business_id"]
+isOneToOne: false
+      referencedRelation: "customers"
+      referencedColumns: ["id","business_id"]
     }
                   ]
                 },"customers": {

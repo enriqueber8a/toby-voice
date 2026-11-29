@@ -29,3 +29,51 @@ describe("rateLimit", () => {
     expect(rateLimit("a", 1, 1000, 1).ok).toBe(false);
   });
 });
+
+import { signElevenLabs, verifyElevenLabsSignature } from "./security";
+
+describe("verifyElevenLabsSignature", () => {
+  const secret = "wsec_prueba";
+  const body = JSON.stringify({ type: "post_call_transcription", data: { conversation_id: "c1" } });
+  const now = 1_800_000_000_000;
+  const t = String(now / 1000);
+
+  it("acepta una firma válida", async () => {
+    const header = `t=${t},${await signElevenLabs(body, t, secret)}`;
+    expect(await verifyElevenLabsSignature(body, header, secret, { nowMs: now })).toEqual({ ok: true });
+  });
+  it("rechaza si cambia un solo byte del cuerpo", async () => {
+    const header = `t=${t},${await signElevenLabs(body, t, secret)}`;
+    expect(await verifyElevenLabsSignature(body.replace("c1", "c2"), header, secret, { nowMs: now })).toEqual({ ok: false, reason: "mismatch" });
+  });
+  it("rechaza otro secreto", async () => {
+    const header = `t=${t},${await signElevenLabs(body, t, "otro")}`;
+    expect((await verifyElevenLabsSignature(body, header, secret, { nowMs: now })).ok).toBe(false);
+  });
+  it("rechaza timestamps viejos (> 30 min) y del futuro", async () => {
+    const old = String(now / 1000 - 31 * 60);
+    expect(await verifyElevenLabsSignature(body, `t=${old},${await signElevenLabs(body, old, secret)}`, secret, { nowMs: now })).toEqual({ ok: false, reason: "stale" });
+    const future = String(now / 1000 + 10 * 60);
+    expect(await verifyElevenLabsSignature(body, `t=${future},${await signElevenLabs(body, future, secret)}`, secret, { nowMs: now })).toEqual({ ok: false, reason: "stale" });
+  });
+  it("rechaza headers ausentes o mal formados", async () => {
+    expect(await verifyElevenLabsSignature(body, null, secret)).toEqual({ ok: false, reason: "missing" });
+    expect(await verifyElevenLabsSignature(body, "v0=abc", secret)).toEqual({ ok: false, reason: "malformed" });
+    expect(await verifyElevenLabsSignature(body, `t=${t},v1=abc`, secret)).toEqual({ ok: false, reason: "malformed" });
+  });
+});
+
+import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
+
+describe("compatibilidad con el SDK oficial", () => {
+  it("una firma generada aquí la acepta constructEvent del SDK", async () => {
+    const secret = "wsec_sdk";
+    const body = JSON.stringify({ type: "post_call_transcription", event_timestamp: 1, data: {} });
+    const t = String(Math.floor(Date.now() / 1000));
+    const header = `t=${t},${await signElevenLabs(body, t, secret)}`;
+    const sdk = new ElevenLabsClient({ apiKey: "sin-uso" });
+    await expect(sdk.webhooks.constructEvent(body, header, secret)).resolves.toMatchObject({ type: "post_call_transcription" });
+    await expect(sdk.webhooks.constructEvent(body, header, "otro")).rejects.toThrow();
+    expect(await verifyElevenLabsSignature(body, header, secret)).toEqual({ ok: true });
+  });
+});

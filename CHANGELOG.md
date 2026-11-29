@@ -1,5 +1,15 @@
 # Changelog
 
+## Fase 3 — Agente ElevenLabs
+
+- Prompt `agents/prompts/system_prompt.es.md` (Toby), plantillas por giro y los 8 escenarios de prueba de conversación.
+- `lib/elevenlabs/tool-definitions.ts`: las 7 webhook tools en formato de la API; los datos de contexto (`business_id`, `system__caller_id`, `system__conversation_id`, `system__agent_id`) van como `dynamic_variable`, no los llena el LLM. Prueba de paridad con los esquemas Zod.
+- `lib/elevenlabs/agent-config.ts`: cuerpo de "crear agente" con tipos del SDK (saludo `{{greeting}}`, español + inglés, temperatura 0.3, 10 min, silencio 8 s, `end_call`, `language_detection`, `transfer_to_number` a `{{transfer_phone}}`, datos a recolectar, criterios de evaluación, retención de audio).
+- `POST /api/webhooks/elevenlabs/init`: resuelve negocio por número llamado/agente, reconoce cliente recurrente y devuelve las variables dinámicas (< 500 ms medido); registra el inicio de la llamada con `after()`.
+- `POST /api/webhooks/elevenlabs/post-call`: verifica `ElevenLabs-Signature` (HMAC-SHA256 `t.body`, compatible con `constructEvent` del SDK, tiempo constante, rechaza timestamps viejos/futuros) antes de todo; guarda la llamada idempotente por `conversation_id`, vincula la cita y el cliente, deduce el resultado; avisa al dueño si hubo recado o queja.
+- Provisión: `lib/elevenlabs/client.ts` + scripts `elevenlabs:setup`, `elevenlabs:provision`, `elevenlabs:build`.
+- Migración 0003: `calls.cost_credits`, `termination_reason`, `language`, `event_timestamp`, `customer_id`.
+
 ## Fase 2 — Herramientas del agente
 
 - `POST /api/agent/tools/[tool]`: `check_availability`, `create_booking`, `find_booking`, `reschedule_booking`, `cancel_booking`, `get_business_info`, `take_message`.

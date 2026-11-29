@@ -1,0 +1,25 @@
+{
+  "$comment": "Plantilla genérica (spa, consultorio, otro). Igual que peluquería con saludo neutro.",
+  "vertical": ["spa", "consultorio", "otro"],
+  "llm": "gemini-3.5-flash",
+  "temperature": 0.3,
+  "tts_model_id": "eleven_flash_v2_5",
+  "default_voice_id": "cjVigY5qzO86Huf0OWal",
+  "max_duration_seconds": 600,
+  "turn_timeout": 8,
+  "default_greeting": "¡Hola! Gracias por llamar a {{business_name}}, te atiende Toby. ¿En qué te puedo ayudar?",
+  "english_greeting": "Hi! Thanks for calling {{business_name}}, this is Toby. How can I help you?",
+  "data_collection": {
+    "outcome": { "type": "string", "description": "Resultado de la llamada. Uno de: booked, rescheduled, cancelled, info, message, transferred, abandoned, spam." },
+    "customer_name": { "type": "string", "description": "Nombre del cliente, si lo dijo." },
+    "service_requested": { "type": "string", "description": "Servicio que pidió el cliente." },
+    "appointment_datetime": { "type": "string", "description": "Fecha y hora de la cita agendada o movida, en ISO 8601." },
+    "wants_human": { "type": "boolean", "description": "true si el cliente pidió hablar con una persona." },
+    "complaint": { "type": "boolean", "description": "true si el cliente expresó una queja." }
+  },
+  "evaluation_criteria": [
+    { "id": "intencion_resuelta", "name": "¿Se resolvió la intención?", "prompt": "¿El agente resolvió lo que el cliente quería?" },
+    { "id": "confirmo_antes", "name": "¿Confirmó fecha/hora antes de agendar?", "prompt": "Si se agendó o movió una cita, ¿el agente confirmó los datos y esperó un sí explícito?" },
+    { "id": "no_invento", "name": "¿Inventó información?", "prompt": "¿El agente evitó inventar información? Éxito = no inventó nada." }
+  ]
+}

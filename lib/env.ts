@@ -34,6 +34,8 @@ export const serverEnvSchema = publicEnvSchema
     APP_BASE_URL: z.url().default("http://localhost:3000"),
     ELEVENLABS_API_KEY: optional,
     ELEVENLABS_WEBHOOK_SECRET: optional,
+    ELEVENLABS_TOOL_IDS: optional,
+    ELEVENLABS_TOOL_SECRET_ID: optional,
     AGENT_TOOL_SECRET: optional,
     TWILIO_ACCOUNT_SID: optional,
     TWILIO_AUTH_TOKEN: optional,

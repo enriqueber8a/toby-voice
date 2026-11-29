@@ -31,3 +31,14 @@ Desviaciones o huecos de `INSTRUCCIONES_CLAUDE_CODE.md`. Regla: la opción más 
 19. **`get_business_info` acepta `topic` con o sin acento** y cualquier valor desconocido cae en `otro` (FAQ). Agrega `question` opcional.
 20. **Horarios devueltos en ISO con desfase local** (`2026-12-01T16:30:00-08:00`): el LLM los devuelve tal cual a `create_booking`, sin ambigüedad de zona.
 21. **Rate limit en memoria por instancia.** Suficiente para frenar abuso; si se necesita global, mover a Upstash/Postgres.
+
+## Fase 3
+
+22. **Firma HMAC implementada siguiendo el SDK oficial**, no de memoria: `@elevenlabs/elevenlabs-js` → `wrapper/webhooks.js` (`t=<unix>,v0=hex(HMAC_SHA256(secret, "t.rawBody"))`, tolerancia 30 min). La docs solo dice "usa el SDK". Se reimplementó para comparar en tiempo constante y rechazar timestamps del futuro; una prueba confirma que el SDK acepta nuestras firmas.
+23. **Tools y secreto compartidos por toda la plataforma**, un agente por negocio. El negocio llega como variable dinámica; así un cambio en una tool no requiere tocar cada agente.
+24. **El webhook de inicio se autentica con el mismo `AGENT_TOOL_SECRET`** (header configurado en ElevenLabs). La docs no define firma para este webhook.
+25. **Número desconocido en el webhook de inicio → 200 con variables vacías**, no error: un fallo del webhook puede impedir que la llamada conecte.
+26. **`metadata.cost` se guarda como `cost_credits`** (créditos de ElevenLabs), no como USD.
+27. **El audio no se almacena en Toby**: la retención se configura en ElevenLabs (`privacy.retention_days` = `audio_retention_days` del negocio). Los eventos `post_call_audio` se ignoran.
+28. **Valores a confirmar en la cuenta** (no se pudieron probar sin API key): LLM `gemini-3.5-flash` (está en el enum del SDK), TTS `eleven_flash_v2_5` (el de menor latencia del enum), voz por defecto `cjVigY5qzO86Huf0OWal` (default de la API), transferencia `phone_dynamic_variable` con `transfer_phone`, preset de idioma `en`.
+29. **Comprar números de Twilio no se automatiza** (cuesta dinero). `assignPhoneNumber` importa en ElevenLabs un número ya comprado.

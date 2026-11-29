@@ -1,0 +1,63 @@
+{
+  "type": "webhook",
+  "name": "create_booking",
+  "description": "Crea la cita. Úsala SOLO después de repetir el resumen (servicio, con quién, día, hora y precio) y recibir un 'sí' explícito del cliente. Si responde ok:false, ofrece las alternativas.",
+  "response_timeout_secs": 5,
+  "api_schema": {
+    "url": "https://TU-DOMINIO/api/agent/tools/create_booking",
+    "method": "POST",
+    "request_headers": {
+      "Authorization": {
+        "secret_id": "<ELEVENLABS_TOOL_SECRET_ID>"
+      }
+    },
+    "request_body_schema": {
+      "type": "object",
+      "required": [
+        "business_id",
+        "service_id",
+        "staff_id",
+        "start",
+        "customer_name"
+      ],
+      "properties": {
+        "business_id": {
+          "type": "string",
+          "dynamic_variable": "business_id"
+        },
+        "caller_phone": {
+          "type": "string",
+          "dynamic_variable": "system__caller_id"
+        },
+        "conversation_id": {
+          "type": "string",
+          "dynamic_variable": "system__conversation_id"
+        },
+        "agent_id": {
+          "type": "string",
+          "dynamic_variable": "system__agent_id"
+        },
+        "service_id": {
+          "type": "string",
+          "description": "service_id devuelto por check_availability."
+        },
+        "staff_id": {
+          "type": "string",
+          "description": "staff_id del horario elegido (de check_availability)."
+        },
+        "start": {
+          "type": "string",
+          "description": "Valor 'start' exacto del horario elegido, tal cual lo devolvió check_availability."
+        },
+        "customer_name": {
+          "type": "string",
+          "description": "Nombre del cliente."
+        },
+        "customer_phone": {
+          "type": "string",
+          "description": "Teléfono para WhatsApp solo si el cliente dio uno distinto al número desde el que llama."
+        }
+      }
+    }
+  }
+}

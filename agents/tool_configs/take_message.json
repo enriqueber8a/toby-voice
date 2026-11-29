@@ -1,0 +1,53 @@
+{
+  "type": "webhook",
+  "name": "take_message",
+  "description": "Deja un recado para el negocio cuando no puedes resolver ni transferir. Confirma nombre y número para devolver la llamada.",
+  "response_timeout_secs": 5,
+  "api_schema": {
+    "url": "https://TU-DOMINIO/api/agent/tools/take_message",
+    "method": "POST",
+    "request_headers": {
+      "Authorization": {
+        "secret_id": "<ELEVENLABS_TOOL_SECRET_ID>"
+      }
+    },
+    "request_body_schema": {
+      "type": "object",
+      "required": [
+        "business_id",
+        "caller_name",
+        "message"
+      ],
+      "properties": {
+        "business_id": {
+          "type": "string",
+          "dynamic_variable": "business_id"
+        },
+        "caller_phone": {
+          "type": "string",
+          "dynamic_variable": "system__caller_id"
+        },
+        "conversation_id": {
+          "type": "string",
+          "dynamic_variable": "system__conversation_id"
+        },
+        "agent_id": {
+          "type": "string",
+          "dynamic_variable": "system__agent_id"
+        },
+        "caller_name": {
+          "type": "string",
+          "description": "Nombre de quien deja el recado."
+        },
+        "message": {
+          "type": "string",
+          "description": "El recado, breve y claro."
+        },
+        "callback_phone": {
+          "type": "string",
+          "description": "Número para devolver la llamada si es distinto al número desde el que llama."
+        }
+      }
+    }
+  }
+}

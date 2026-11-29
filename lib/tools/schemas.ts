@@ -36,6 +36,8 @@ export const partOfDaySchema = z
   .pipe(z.enum(["manana", "tarde", "noche"]))
   .transform((v) => (v === "manana" ? ("mañana" as const) : v));
 
+const TOPICS = ["precios", "horarios", "ubicacion", "politicas", "servicios", "otro"] as const;
+
 export const toolSchemas = {
   check_availability: contextSchema.extend({
     service: trimmed(120),
@@ -68,9 +70,8 @@ export const toolSchemas = {
       .string()
       .trim()
       .toLowerCase()
-      .transform((v) => v.normalize("NFD").replace(/[̀-ͯ]/g, ""))
-      .pipe(z.enum(["precios", "horarios", "ubicacion", "politicas", "servicios", "otro"]))
-      .catch("otro"),
+      .transform((v) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, ""))
+      .transform((v) => (TOPICS.includes(v as (typeof TOPICS)[number]) ? (v as (typeof TOPICS)[number]) : "otro")),
     question: optionalText(300),
   }),
   take_message: contextSchema.extend({

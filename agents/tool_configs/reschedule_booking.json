@@ -1,0 +1,53 @@
+{
+  "type": "webhook",
+  "name": "reschedule_booking",
+  "description": "Mueve una cita existente a otro horario. Antes confirma el nuevo horario con check_availability y con el cliente.",
+  "response_timeout_secs": 5,
+  "api_schema": {
+    "url": "https://TU-DOMINIO/api/agent/tools/reschedule_booking",
+    "method": "POST",
+    "request_headers": {
+      "Authorization": {
+        "secret_id": "<ELEVENLABS_TOOL_SECRET_ID>"
+      }
+    },
+    "request_body_schema": {
+      "type": "object",
+      "required": [
+        "business_id",
+        "appointment_id",
+        "new_start"
+      ],
+      "properties": {
+        "business_id": {
+          "type": "string",
+          "dynamic_variable": "business_id"
+        },
+        "caller_phone": {
+          "type": "string",
+          "dynamic_variable": "system__caller_id"
+        },
+        "conversation_id": {
+          "type": "string",
+          "dynamic_variable": "system__conversation_id"
+        },
+        "agent_id": {
+          "type": "string",
+          "dynamic_variable": "system__agent_id"
+        },
+        "appointment_id": {
+          "type": "string",
+          "description": "id de la cita (de find_booking)."
+        },
+        "new_start": {
+          "type": "string",
+          "description": "Nuevo inicio: el valor 'start' de check_availability."
+        },
+        "staff_id": {
+          "type": "string",
+          "description": "staff_id si cambia de persona; omítelo si es la misma."
+        }
+      }
+    }
+  }
+}

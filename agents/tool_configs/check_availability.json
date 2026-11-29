@@ -1,0 +1,66 @@
+{
+  "type": "webhook",
+  "name": "check_availability",
+  "description": "Busca horarios libres para un servicio en una fecha o rango. Úsala SIEMPRE antes de ofrecer horarios; nunca inventes disponibilidad. Devuelve hasta 5 horarios y un texto sugerido en 'say'.",
+  "response_timeout_secs": 5,
+  "api_schema": {
+    "url": "https://TU-DOMINIO/api/agent/tools/check_availability",
+    "method": "POST",
+    "request_headers": {
+      "Authorization": {
+        "secret_id": "<ELEVENLABS_TOOL_SECRET_ID>"
+      }
+    },
+    "request_body_schema": {
+      "type": "object",
+      "required": [
+        "business_id",
+        "service",
+        "date_from"
+      ],
+      "properties": {
+        "business_id": {
+          "type": "string",
+          "dynamic_variable": "business_id"
+        },
+        "caller_phone": {
+          "type": "string",
+          "dynamic_variable": "system__caller_id"
+        },
+        "conversation_id": {
+          "type": "string",
+          "dynamic_variable": "system__conversation_id"
+        },
+        "agent_id": {
+          "type": "string",
+          "dynamic_variable": "system__agent_id"
+        },
+        "service": {
+          "type": "string",
+          "description": "Servicio que pide el cliente, en sus palabras (ej. 'fade', 'corte de caballero', 'tinte')."
+        },
+        "date_from": {
+          "type": "string",
+          "description": "Fecha desde la que buscar, formato YYYY-MM-DD, en la zona del negocio. Calcula 'mañana' o 'el viernes' a partir de {{today_date}}."
+        },
+        "date_to": {
+          "type": "string",
+          "description": "Fecha final opcional (YYYY-MM-DD) para buscar en un rango."
+        },
+        "staff_name": {
+          "type": "string",
+          "description": "Nombre de la persona del equipo que prefiere el cliente, si mencionó a alguien."
+        },
+        "part_of_day": {
+          "type": "string",
+          "description": "Parte del día preferida, si la mencionó.",
+          "enum": [
+            "mañana",
+            "tarde",
+            "noche"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "type": "webhook",
+  "name": "find_booking",
+  "description": "Encuentra las próximas citas del cliente que llama (por su número). Úsala antes de mover o cancelar.",
+  "response_timeout_secs": 5,
+  "api_schema": {
+    "url": "https://TU-DOMINIO/api/agent/tools/find_booking",
+    "method": "POST",
+    "request_headers": {
+      "Authorization": {
+        "secret_id": "<ELEVENLABS_TOOL_SECRET_ID>"
+      }
+    },
+    "request_body_schema": {
+      "type": "object",
+      "required": [
+        "business_id"
+      ],
+      "properties": {
+        "business_id": {
+          "type": "string",
+          "dynamic_variable": "business_id"
+        },
+        "caller_phone": {
+          "type": "string",
+          "dynamic_variable": "system__caller_id"
+        },
+        "conversation_id": {
+          "type": "string",
+          "dynamic_variable": "system__conversation_id"
+        },
+        "agent_id": {
+          "type": "string",
+          "dynamic_variable": "system__agent_id"
+        },
+        "customer_phone": {
+          "type": "string",
+          "description": "Solo si no hay número de origen (pruebas web): teléfono con el que se registró la cita."
+        }
+      }
+    }
+  }
+}
