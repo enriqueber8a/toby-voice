@@ -1,0 +1,187 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Tokens de Toby (sección 11 de docs/INSTRUCCIONES_CLAUDE_CODE.md).
+ * Concepto: barbería clásica. Verde botella de los sillones, aqua del
+ * desinfectante de peines, rosa de señal para la voz en vivo.
+ */
+:root {
+  --paper: #f2f4ef;
+  --surface: #ffffff;
+  --bottle: #0e3b33;
+  --bottle-2: #155247;
+  --ink: #11221e;
+  --ink-2: #33453f;
+  --ink-3: #4e5e59;
+  --aqua: #5fd3d0;
+  --aqua-ink: #1a7f84;
+  --signal: #e5487a;
+  --signal-ink: #b5245a; /* texto/borde rosa con contraste AA sobre papel */
+  --line: #dde2db;
+
+  /* chips de resultado de llamada */
+  --chip-booked-bg: #dcf2e3;
+  --chip-booked-fg: #14532d;
+  --chip-info-bg: #dde7fb;
+  --chip-info-fg: #1e3a8a;
+  --chip-message-bg: #fcebd3;
+  --chip-message-fg: #7c2d12;
+  --chip-transfer-bg: #fbdde7;
+  --chip-transfer-fg: #831843;
+
+  /* Variables que consume shadcn/ui */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--bottle);
+  --primary-foreground: #ffffff;
+  --secondary: #e6ebe3;
+  --secondary-foreground: var(--ink);
+  --muted: #e9ede6;
+  --muted-foreground: var(--ink-3);
+  --accent: #e3f4f3;
+  --accent-foreground: var(--ink);
+  --destructive: #b42318;
+  --border: var(--line);
+  --input: #cfd6cd;
+  --ring: var(--signal);
+  --radius: 1.25rem; /* 20 px tarjetas */
+
+  --chart-1: var(--bottle);
+  --chart-2: var(--aqua-ink);
+  --chart-3: var(--signal);
+  --chart-4: #c27c0e;
+  --chart-5: var(--ink-3);
+
+  --sidebar: var(--bottle);
+  --sidebar-foreground: #e8f1ee;
+  --sidebar-primary: var(--aqua);
+  --sidebar-primary-foreground: var(--bottle);
+  --sidebar-accent: var(--bottle-2);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #1f5a4f;
+  --sidebar-ring: var(--aqua);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-bottle: var(--bottle);
+  --color-bottle-2: var(--bottle-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-aqua: var(--aqua);
+  --color-aqua-ink: var(--aqua-ink);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-line: var(--line);
+
+  --font-sans: var(--font-archivo);
+  --font-display: var(--font-archivo);
+  --font-heading: var(--font-archivo);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) * 0.4);
+  --radius-md: calc(var(--radius) * 0.6);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.2);
+  --radius-2xl: 1.75rem; /* 28 px tarjeta de llamada */
+  --radius-3xl: 2rem;
+  --radius-4xl: 2.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    font-stretch: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--signal);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Letrero de aparador: Archivo 900 expandida */
+  .sign {
+    font-weight: 900;
+    font-stretch: 120%;
+    letter-spacing: -0.01em;
+    line-height: 0.95;
+  }
+  .sign-wide {
+    font-weight: 900;
+    font-stretch: 125%;
+    letter-spacing: -0.015em;
+    line-height: 0.92;
+  }
+}
+
+/* Onda de voz: barras rosas cuando Toby habla */
+@keyframes voice-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
