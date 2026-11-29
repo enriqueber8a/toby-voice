@@ -55,3 +55,13 @@ Desviaciones o huecos de `INSTRUCCIONES_CLAUDE_CODE.md`. Regla: la opción más 
 34. **"Probar a Toby" requiere agente público** (la docs del widget dice que hoy necesita autenticación desactivada). Para un agente privado habría que generar `signed-url` en el servidor.
 35. **El staff del negocio puede ver el panel pero no editar Agente ni Negocio** (solo dueño); sí puede manejar la agenda y los recados.
 36. **`node_modules` vive en `node_modules.nosync` con un enlace simbólico** en esta máquina: la carpeta Documents se sincroniza con iCloud y sacaba archivos del disco, colgando ESLint/TypeScript. No afecta a CI ni a Vercel.
+
+## Fase 6
+
+37. **Google Calendar con REST + `fetch`, sin `googleapis`.** El paquete pesa decenas de MB y solo se usan 4 endpoints (token, events, freeBusy, calendarList).
+38. **Una conexión de Google por negocio** (la del dueño) y cada estilista elige un calendario de esa cuenta (los compartidos con el dueño aparecen). Es lo más simple para una barbería; conexiones por estilista quedan para después.
+39. **La agenda interna manda.** Google solo agrega horarios ocupados; si tarda más de 700 ms o falla, se ignora para no frenar la llamada.
+40. **Respaldo a SMS** si WhatsApp falla o no está configurado; si no hay Twilio, la notificación queda `failed` con el motivo (visible para depurar).
+41. **CONFIRMAR/CANCELAR actúan sobre la cita más próxima a la que se le mandó mensaje a ese número**, porque el remitente de WhatsApp es compartido entre negocios.
+42. **Cron cada 15 min** requiere plan Pro de Vercel (Hobby solo permite uno diario). Alternativa: `pg_cron` de Supabase llamando a la ruta.
+43. **Criterio "confirmación < 30 s tras colgar"**: la confirmación sale al crear la cita (durante la llamada), no al colgar. Falta medirlo con Twilio real.

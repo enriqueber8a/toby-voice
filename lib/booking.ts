@@ -8,6 +8,7 @@ import {
   type Slot,
 } from "@/lib/availability";
 import { loadBusinessContext, type BusinessContext, type Db, type ServiceRow } from "@/lib/business-data";
+import { googleBusy } from "@/lib/google-calendar";
 import { normalizePhone } from "@/lib/phone";
 import { matchService, matchStaff } from "@/lib/service-match";
 import { addDays, addMinutes, toLocalDate, zonedToUtc } from "@/lib/time";
@@ -34,6 +35,12 @@ export async function loadBusy(db: Db, businessId: string, from: Date, to: Date,
   const { data, error } = await q;
   if (error) throw new Error(`Error al leer citas: ${error.message}`);
   return data.map((a) => ({ staffId: a.staff_id, start: new Date(a.starts_at), end: new Date(a.blocked_until) }));
+}
+
+/** Citas internas + eventos del Google Calendar de cada estilista (si está conectado). */
+async function loadAllBusy(db: Db, ctx: BusinessContext, from: Date, to: Date, ignoreId?: string): Promise<BusyInterval[]> {
+  const [own, google] = await Promise.all([loadBusy(db, ctx.business.id, from, to, ignoreId), googleBusy(db, ctx.business.id, ctx.staff, from, to)]);
+  return google.length ? [...own, ...google] : own;
 }
 
 function baseInput(ctx: BusinessContext, service: ServiceRow, now: Date): Omit<AvailabilityInput, "dateFrom" | "busy"> {
@@ -98,7 +105,7 @@ export async function checkAvailability(db: Db, businessId: string, q: Availabil
   // Sin rango: busca hasta 7 días hacia adelante para tener alternativas.
   const to = q.dateTo && q.dateTo >= from ? q.dateTo : addDays(from, q.dateTo ? 0 : 6);
   const [rangeFrom, rangeTo] = utcRange(tz, from, to);
-  const busy = await loadBusy(db, businessId, rangeFrom, rangeTo);
+  const busy = await loadAllBusy(db, ctx, rangeFrom, rangeTo);
 
   let slots = findAvailability({ ...baseInput(ctx, service, now), dateFrom: from, dateTo: from, busy, staffId, partOfDay: q.partOfDay });
   if (slots.length === 0 && to > from) {
@@ -120,7 +127,7 @@ export async function alternativesNear(
   const tz = ctx.business.timezone;
   const day = toLocalDate(start, tz);
   const to = addDays(day, 6);
-  const busy = await loadBusy(db, businessId, ...utcRange(tz, day, to));
+  const busy = await loadAllBusy(db, ctx, ...utcRange(tz, day, to));
   const input = { ...baseInput(ctx, service, now), dateFrom: day, dateTo: to, busy, maxSlots: 3 };
   const withStaff = staffId ? findAvailability({ ...input, staffId }) : [];
   if (withStaff.length >= 3) return withStaff;
@@ -184,7 +191,7 @@ export async function createBooking(db: Db, businessId: string, b: BookingInput)
 
   const tz = ctx.business.timezone;
   const day = toLocalDate(b.start, tz);
-  const busy = await loadBusy(db, businessId, ...utcRange(tz, day, day));
+  const busy = await loadAllBusy(db, ctx, ...utcRange(tz, day, day));
   if (!isSlotAvailable({ ...baseInput(ctx, service, now), dateFrom: day, busy }, b.start, staff.id)) {
     const taken = busy.some((x) => x.staffId === staff.id && x.start < addMinutes(b.start, service.duration_min + service.buffer_min) && b.start < x.end);
     return {
@@ -295,7 +302,7 @@ export async function rescheduleBooking(
 
   const tz = ctx.business.timezone;
   const day = toLocalDate(r.newStart, tz);
-  const busy = await loadBusy(db, businessId, ...utcRange(tz, day, day), appt.id);
+  const busy = await loadAllBusy(db, ctx, ...utcRange(tz, day, day), appt.id);
   if (!isSlotAvailable({ ...baseInput(ctx, service, now), dateFrom: day, busy }, r.newStart, staff.id)) {
     return { ok: false, reason: "slot_taken", alternatives: await alternativesNear(db, businessId, service, r.newStart, staff.id, now) };
   }

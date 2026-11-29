@@ -95,9 +95,17 @@ export function BusinessHoursForm({ hours }: { hours: Hours[] }) {
   );
 }
 
-export type StaffValue = { id: string; name: string; active: boolean; serviceIds: string[]; hours: Hours[] };
+export type StaffValue = { id: string; name: string; active: boolean; serviceIds: string[]; hours: Hours[]; googleCalendarId?: string | null };
 
-export function StaffForm({ staff, services }: { staff?: StaffValue; services: { id: string; name: string }[] }) {
+export function StaffForm({
+  staff,
+  services,
+  calendars = [],
+}: {
+  staff?: StaffValue;
+  services: { id: string; name: string }[];
+  calendars?: { id: string; name: string }[];
+}) {
   const own = (staff?.hours.length ?? 0) > 0;
   return (
     <ActionForm action={saveStaff} submit={staff ? "Guardar" : "Agregar al equipo"}>
@@ -110,6 +118,15 @@ export function StaffForm({ staff, services }: { staff?: StaffValue; services: {
           </label>
         )}
       </div>
+      {calendars.length > 0 && (
+        <label className="grid gap-1 text-sm font-semibold">
+          Google Calendar
+          <select name="google_calendar_id" defaultValue={staff?.googleCalendarId ?? ""} className={field}>
+            <option value="">Sin sincronizar</option>
+            {calendars.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          </select>
+        </label>
+      )}
       {services.length > 0 && (
         <fieldset className="grid gap-2">
           <input type="hidden" name="services_present" value="1" />

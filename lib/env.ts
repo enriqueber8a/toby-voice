@@ -47,6 +47,8 @@ export const serverEnvSchema = publicEnvSchema
     TWILIO_TEMPLATE_RECADO_DUENO: optional,
     GOOGLE_CLIENT_ID: optional,
     GOOGLE_CLIENT_SECRET: optional,
+    /** Llave para firmar el `state` de OAuth (si falta se usa CRON_SECRET). */
+    OAUTH_STATE_SECRET: optional,
     CRON_SECRET: optional,
   })
   .superRefine((env, ctx) => {

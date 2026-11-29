@@ -22,6 +22,7 @@ function runEffects(businessId: string, effects?: ToolEffects) {
   if (!effects) return;
   const task = async () => {
     if (effects.bookingCreated) await notify.bookingCreated({ businessId, appointmentId: effects.bookingCreated });
+    if (effects.bookingRescheduled) await notify.bookingRescheduled({ businessId, appointmentId: effects.bookingRescheduled });
     if (effects.bookingCancelled) await notify.bookingCancelled({ businessId, appointmentId: effects.bookingCancelled });
     if (effects.messageTaken) await notify.messageTaken({ businessId, messageId: effects.messageTaken });
   };

@@ -1,5 +1,15 @@
 # Changelog
 
+## Fase 6 — Mensajería y calendario
+
+- `lib/messaging.ts`: WhatsApp con plantillas aprobadas (ContentSid + ContentVariables) y respaldo por SMS; cada envío queda en `notifications` (idempotente por cita y tipo).
+- Plantillas `cita_confirmada`, `recordatorio`, `recado_dueno` (`lib/messaging-templates.ts`).
+- Confirmación al agendar (llamada o panel) y reenvío al reprogramar; aviso al dueño por recado o queja; todo con `after()`, sin latencia en la llamada.
+- `GET /api/cron/reminders` (Vercel Cron cada 15 min, `Bearer CRON_SECRET`): recordatorios 24 h y 2 h antes.
+- `POST /api/webhooks/twilio/inbound`: respuestas CONFIRMAR / CANCELAR / BAJA con firma de Twilio, respuesta TwiML.
+- Google Calendar por estilista (REST + OAuth): conectar desde Negocio, elegir calendario por persona, las citas se copian/actualizan/borran y los eventos de Google bloquean horarios (con tiempo límite de 700 ms). Migración 0004 (`google_connections`, `appointments.google_event_id`).
+- Pruebas: 9 de mensajería contra BD (idempotencia, fallos, recordatorios por ventana, cron, respuestas entrantes, aviso al dueño) + plantillas y state de OAuth.
+
 ## Fase 5 — Panel y onboarding
 
 - Landing con aviso de grabación y `/privacidad` (aviso LFPDPPP, plantilla a revisar por un abogado).

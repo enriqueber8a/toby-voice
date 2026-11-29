@@ -3,14 +3,21 @@ import { Trash2 } from "lucide-react";
 import { BusinessHoursForm, ClosureForm, ServiceForm, StaffForm } from "@/components/panel/business-forms";
 import { Empty, PageHeader, Panel } from "@/components/panel/ui";
 import { requireBusiness } from "@/lib/auth";
+import { getServerEnv } from "@/lib/env.server";
+import { listCalendars } from "@/lib/google-calendar";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { Notice } from "@/components/panel/ui";
 import { fmtMoney } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
-import { deleteClosure, deleteService } from "./actions";
+import { deleteClosure, deleteService, disconnectGoogle } from "./actions";
 
 export const metadata: Metadata = { title: "Negocio" };
 
-export default async function NegocioPage() {
+export default async function NegocioPage({ searchParams }: PageProps<"/negocio">) {
   const { business } = await requireBusiness({ owner: true });
+  const sp = await searchParams;
+  const env = getServerEnv();
+  const googleReady = !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET;
   const supabase = await createClient();
   const [services, staff, staffHours, staffServices, hours, closures] = await Promise.all([
     supabase.from("services").select("*").eq("business_id", business.id).order("name"),
@@ -20,6 +27,8 @@ export default async function NegocioPage() {
     supabase.from("business_hours").select("weekday, opens, closes, closed").eq("business_id", business.id),
     supabase.from("business_closures").select("*").eq("business_id", business.id).order("date"),
   ]);
+  const { data: google } = await supabase.from("google_connections").select("google_email").eq("business_id", business.id).maybeSingle();
+  const calendars = google ? await listCalendars(createAdminClient(), business.id) : [];
   const svc = services.data ?? [];
   const serviceOptions = svc.filter((s) => s.active).map((s) => ({ id: s.id, name: s.name }));
 
@@ -59,6 +68,7 @@ export default async function NegocioPage() {
                 <summary className="cursor-pointer font-bold">{p.name}{!p.active && <span className="ml-2 text-xs font-semibold text-ink-3">(inactivo)</span>}</summary>
                 <div className="mt-4">
                   <StaffForm
+                    calendars={calendars}
                     services={serviceOptions}
                     staff={{
                       id: p.id,
@@ -66,6 +76,7 @@ export default async function NegocioPage() {
                       active: p.active,
                       serviceIds: (staffServices.data ?? []).filter((x) => x.staff_id === p.id).map((x) => x.service_id),
                       hours: (staffHours.data ?? []).filter((h) => h.staff_id === p.id),
+                      googleCalendarId: p.google_calendar_id,
                     }}
                   />
                 </div>
@@ -76,6 +87,24 @@ export default async function NegocioPage() {
               <StaffForm services={serviceOptions} />
             </div>
           </div>
+        </Panel>
+
+        <Panel title="Google Calendar">
+          {sp.google === "conectado" && <div className="mb-3"><Notice tone="ok">Google Calendar conectado. Elige el calendario de cada persona en Equipo.</Notice></div>}
+          {sp.google === "error" && <div className="mb-3"><Notice tone="warn">No se pudo conectar con Google. Intenta de nuevo.</Notice></div>}
+          {google ? (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm">Conectado como <b>{google.google_email ?? "tu cuenta de Google"}</b>. Las citas se copian al calendario de cada estilista y sus eventos bloquean horarios.</p>
+              <form action={disconnectGoogle}><button className="rounded-full border border-line px-4 py-2 text-sm font-bold">Desconectar</button></form>
+            </div>
+          ) : googleReady ? (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm text-ink-2">Opcional: sincroniza la agenda con el Google Calendar de cada estilista.</p>
+              <a href="/api/google/connect" className="inline-flex h-11 items-center rounded-full bg-bottle px-5 text-sm font-bold text-white">Conectar Google Calendar</a>
+            </div>
+          ) : (
+            <p className="text-sm text-ink-3">Disponible cuando se configuren las credenciales de Google (GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET).</p>
+          )}
         </Panel>
 
         <div className="grid gap-6 lg:grid-cols-2">

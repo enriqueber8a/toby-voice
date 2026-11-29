@@ -72,6 +72,7 @@ const staffSchema = z.object({
   id: z.uuid().optional().or(z.literal("").transform(() => undefined)),
   name: z.string().trim().min(1, "Escribe el nombre.").max(60),
   active: z.string().optional().transform((v) => v === "on"),
+  google_calendar_id: z.string().trim().max(200).optional().transform((v) => (v ? v : null)),
 });
 
 export async function saveStaff(_: FormState, form: FormData): Promise<FormState> {
@@ -79,7 +80,8 @@ export async function saveStaff(_: FormState, form: FormData): Promise<FormState
   const parsed = staffSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success) return { error: parsed.error.issues[0]?.message };
   const serviceIds = form.getAll("service_ids").map(String).filter((v) => z.uuid().safeParse(v).success);
-  const { id, ...rest } = parsed.data;
+  const { id, google_calendar_id, ...base } = parsed.data;
+  const rest = form.has("google_calendar_id") ? { ...base, google_calendar_id } : base;
 
   let staffId = id;
   if (id) {
@@ -154,5 +156,11 @@ export async function deleteClosure(form: FormData) {
   const id = z.uuid().safeParse(form.get("id"));
   if (!id.success) return;
   await supabase.from("business_closures").delete().eq("business_id", businessId).eq("id", id.data);
+  done(businessId, "");
+}
+
+export async function disconnectGoogle() {
+  const { businessId, supabase } = await owner();
+  await supabase.from("google_connections").delete().eq("business_id", businessId);
   done(businessId, "");
 }

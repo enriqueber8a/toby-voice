@@ -26,5 +26,5 @@ export default defineConfig([
       ],
     },
   },
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "playwright-report/**", "test-results/**", "types/database.ts"]),
+  globalIgnores(["node_modules.nosync/**", ".next/**", "out/**", "build/**", "next-env.d.ts", "playwright-report/**", "test-results/**", "types/database.ts"]),
 ]);

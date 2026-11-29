@@ -25,14 +25,14 @@ export type Database = {
           Tables: {
             "appointments": {
                   Row: {
-                    "blocked_until": string,"business_id": string,"cancel_reason": string | null,"conversation_id": string | null,"created_at": string,"customer_id": string,"ends_at": string,"id": string,"service_id": string,"source": string,"staff_id": string,"starts_at": string,"status": string,"updated_at": string
+                    "blocked_until": string,"business_id": string,"cancel_reason": string | null,"conversation_id": string | null,"created_at": string,"customer_id": string,"ends_at": string,"google_event_id": string | null,"id": string,"service_id": string,"source": string,"staff_id": string,"starts_at": string,"status": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "blocked_until": string,"business_id": string,"cancel_reason"?: string | null,"conversation_id"?: string | null,"created_at"?: string,"customer_id": string,"ends_at": string,"id"?: string,"service_id": string,"source"?: string,"staff_id": string,"starts_at": string,"status"?: string,"updated_at"?: string
+                    "blocked_until": string,"business_id": string,"cancel_reason"?: string | null,"conversation_id"?: string | null,"created_at"?: string,"customer_id": string,"ends_at": string,"google_event_id"?: string | null,"id"?: string,"service_id": string,"source"?: string,"staff_id": string,"starts_at": string,"status"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "blocked_until"?: string,"business_id"?: string,"cancel_reason"?: string | null,"conversation_id"?: string | null,"created_at"?: string,"customer_id"?: string,"ends_at"?: string,"id"?: string,"service_id"?: string,"source"?: string,"staff_id"?: string,"starts_at"?: string,"status"?: string,"updated_at"?: string
+                    "blocked_until"?: string,"business_id"?: string,"cancel_reason"?: string | null,"conversation_id"?: string | null,"created_at"?: string,"customer_id"?: string,"ends_at"?: string,"google_event_id"?: string | null,"id"?: string,"service_id"?: string,"source"?: string,"staff_id"?: string,"starts_at"?: string,"status"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -183,6 +183,26 @@ isOneToOne: false
       foreignKeyName: "faq_business_id_fkey"
       columns: ["business_id"]
 isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"google_connections": {
+                  Row: {
+                    "business_id": string,"created_at": string,"google_email": string | null,"refresh_token": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"created_at"?: string,"google_email"?: string | null,"refresh_token": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "business_id"?: string,"created_at"?: string,"google_email"?: string | null,"refresh_token"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "google_connections_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: true
       referencedRelation: "businesses"
       referencedColumns: ["id"]
     }

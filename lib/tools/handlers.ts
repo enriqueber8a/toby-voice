@@ -17,7 +17,7 @@ export { hoursSummary, hoursToday, servicesList };
  */
 
 export type ToolResult = Record<string, unknown> & { say?: string };
-export type ToolEffects = { bookingCreated?: string; bookingCancelled?: string; messageTaken?: string };
+export type ToolEffects = { bookingCreated?: string; bookingRescheduled?: string; bookingCancelled?: string; messageTaken?: string };
 export type ToolOutcome = { result: ToolResult; effects?: ToolEffects };
 
 type Env = { db: Db; now: Date; ctx: BusinessContext };
@@ -203,7 +203,7 @@ async function rescheduleTool(env: Env, i: ToolInput<"reschedule_booking">): Pro
   if (r.ok) {
     return {
       result: { ok: true, say: `Listo, moví tu ${r.serviceName.toLowerCase()} a ${spokenDateTime(r.start, tz, env.now)} con ${r.staffName}.` },
-      effects: { bookingCreated: i.appointment_id },
+      effects: { bookingRescheduled: i.appointment_id },
     };
   }
   const alternatives = r.alternatives.map((s) => slotOut(s, tz));
