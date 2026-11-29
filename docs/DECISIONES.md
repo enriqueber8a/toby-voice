@@ -42,3 +42,8 @@ Desviaciones o huecos de `INSTRUCCIONES_CLAUDE_CODE.md`. Regla: la opción más 
 27. **El audio no se almacena en Toby**: la retención se configura en ElevenLabs (`privacy.retention_days` = `audio_retention_days` del negocio). Los eventos `post_call_audio` se ignoran.
 28. **Valores a confirmar en la cuenta** (no se pudieron probar sin API key): LLM `gemini-3.5-flash` (está en el enum del SDK), TTS `eleven_flash_v2_5` (el de menor latencia del enum), voz por defecto `cjVigY5qzO86Huf0OWal` (default de la API), transferencia `phone_dynamic_variable` con `transfer_phone`, preset de idioma `en`.
 29. **Comprar números de Twilio no se automatiza** (cuesta dinero). `assignPhoneNumber` importa en ElevenLabs un número ya comprado.
+
+## Fase 4
+
+30. **Criterio de aceptación pendiente de cuenta real.** "Los 8 escenarios funcionan por teléfono" requiere un número de Twilio (costo) y API key de ElevenLabs. Todo el código está listo y probado con dobles; falta la prueba manual de `docs/TELEFONO.md`.
+31. **Firma de Twilio contra `APP_BASE_URL`**: detrás de Vercel o un túnel, `request.url` no es la URL que Twilio firmó.

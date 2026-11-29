@@ -41,6 +41,8 @@ export default defineConfig({
       ELEVENLABS_TOOL_IDS: "tool_a,tool_b",
       ELEVENLABS_TOOL_SECRET_ID: "sec_test",
       APP_BASE_URL: "https://toby.example.com",
+      TWILIO_AUTH_TOKEN: "test-twilio-auth-token",
+      TWILIO_ACCOUNT_SID: "AC00000000000000000000000000000000",
     },
     testTimeout: 20_000,
     fileParallelism: false,

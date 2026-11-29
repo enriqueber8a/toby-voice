@@ -1,5 +1,13 @@
 # Changelog
 
+## Fase 4 — Teléfono (preparado; falta la prueba con número real)
+
+- `lib/twilio.ts`: validación de `X-Twilio-Signature` con el helper oficial y URL pública detrás de proxy.
+- `POST /api/webhooks/twilio/status`: estado de entrega de WhatsApp/SMS → `notifications.status` (probado con firmas del SDK).
+- `lib/forwarding.ts`: códigos de desvío GSM (no contesta, ocupado, apagado, siempre) para el onboarding.
+- Transferencia a humano vía `transfer_to_number` a `{{transfer_phone}}` y recados con `take_message` (de las fases 2 y 3).
+- `docs/TELEFONO.md`: compra/importación del número, desvío y checklist de la prueba real con los 8 escenarios.
+
 ## Fase 3 — Agente ElevenLabs
 
 - Prompt `agents/prompts/system_prompt.es.md` (Toby), plantillas por giro y los 8 escenarios de prueba de conversación.
